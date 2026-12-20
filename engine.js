@@ -1,0 +1,4 @@
+(function(root){
+function calculate(items,target,max=7){let weighted=0,done=0,planned=0;for(const i of items){if(!Number.isFinite(i.weight)||i.weight<0||i.weight>100)throw Error('Every weight must be between 0 and 100.');planned+=i.weight;if(i.grade!==null){if(!Number.isFinite(i.grade)||i.grade<1||i.grade>max)throw Error('Grades must be between 1.0 and '+max+'.');weighted+=i.weight*i.grade;done+=i.weight;}}if(planned>100.00001)throw Error('Weights exceed 100%.');if(!Number.isFinite(target)||target<1||target>max)throw Error('Target must be between 1.0 and '+max+'.');const remaining=100-done;return {planned,done,current:done?weighted/done:null,required:remaining?(target*100-weighted)/remaining:null,maximum:(weighted+remaining*max)/100,completed:remaining<=.00001,final:remaining<=.00001?weighted/100:null}}
+const api={calculate};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.StudyPulse=api;
+})(globalThis);
